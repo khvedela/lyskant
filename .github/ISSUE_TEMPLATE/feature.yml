@@ -1,0 +1,11 @@
+name: Idea or integration request
+description: Suggest a feature, an effect, or an app Lyskant should light up for
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Lyskant do?
+      description: Who is the signal from, and what should the pad do (colour, pattern, how long)?
+    validations:
+      required: true

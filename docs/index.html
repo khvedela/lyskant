@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyskant · Your mousepad, lit with what matters</title>
+  <meta name="description" content="Lyskant is a tiny native Mac app that controls RGB mousepads without vendor software and turns their edge light into quiet signals: Claude finished, Codex needs you, Slack is waiting, you're on air.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:title" content="Lyskant · Your mousepad, lit with what matters">
+  <meta property="og:description" content="A native Mac app for RGB mousepads, with a light language for your AI agents and apps. Free.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Lyskant home">
+      <img src="img/mark.svg" alt="" width="28" height="28">
+      <span>Lyskant</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#language">Light language</a>
+      <a href="#signals">Signals</a>
+      <a href="#pads">Pads</a>
+      <a href="#developers">Developers</a>
+      <a href="https://github.com/khvedela/lyskant">GitHub</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/khvedela/lyskant/releases/latest/download/Lyskant.zip">Download</a>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the pad is the argument -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1><span class="nw">Your mousepad,</span> <span class="nw">lit with</span> <span class="nw">what matters.</span></h1>
+        <p class="lede">Native Mac control for your RGB mousepad, and a light language for your agents and apps.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/khvedela/lyskant/releases/latest/download/Lyskant.zip">Download for Mac</a>
+          <a class="btn btn-ghost" href="https://github.com/khvedela/lyskant">View source</a>
+        </div>
+        <p class="spec mono">v0.9.0 · free · macOS 26+ · Apple silicon · ≈600&nbsp;KB</p>
+      </div>
+
+      <figure class="stage" aria-label="Interactive preview of a mousepad's edge light">
+        <div class="pad-wrap">
+          <svg class="pad" id="hero-pad" viewBox="0 0 900 420" role="img" aria-labelledby="pad-title">
+            <title id="pad-title">A mousepad whose edge light shows the selected signal</title>
+            <defs>
+              <filter id="bloom" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+              <filter id="spill" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="38"/></filter>
+              <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
+                <feColorMatrix values="0 0 0 0 .62  0 0 0 0 .68  0 0 0 0 .76  0 0 0 .16 0"/></filter>
+              <clipPath id="matclip"><rect x="32" y="32" width="836" height="356" rx="24"/></clipPath>
+              <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M0 1.25H5M0 3.75H5" stroke="#1b2430" stroke-width="1"/>
+                <path d="M1.25 0V5M3.75 0V5" stroke="#151c26" stroke-width=".8"/>
+              </pattern>
+            </defs>
+            <g class="spill" filter="url(#spill)">
+              <path class="s-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="46"/>
+              <path class="s-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="46"/>
+            </g>
+            <g class="glow" filter="url(#bloom)">
+              <path class="g-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="14"/>
+              <path class="g-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="14"/>
+            </g>
+            <rect x="14" y="14" width="872" height="392" rx="38" fill="#161d27"/>
+            <rect x="14" y="14" width="872" height="392" rx="38" fill="none" stroke="#2a3443" stroke-width="1"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" fill="#0b0e13"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" fill="url(#weave)"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" filter="url(#grain)" clip-path="url(#matclip)" opacity=".9"/>
+            <rect x="44" y="44" width="812" height="332" rx="16" fill="none" stroke="#33404f" stroke-dasharray="5 5" stroke-width="1.4"/>
+            <path class="edge e-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="3.5"/>
+            <path class="edge e-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="3.5"/>
+            <path class="e-dot" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H54 Q24 396 24 366 V54 Q24 24 54 24 Z" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 2400" opacity="0"/>
+            <!-- printed label, like a hardware part -->
+            <text x="62" y="364" class="pad-label">LK-01 · ZONE 1 · 1038:150D</text>
+            <text x="838" y="70" class="pad-label" text-anchor="end">ZONE 2 · 2 × RGB · 30 FPS</text>
+          </svg>
+        </div>
+
+        <div class="console">
+          <div class="chips" role="group" aria-label="Play a signal">
+            <button class="chip" data-signal="ambient" aria-pressed="true"><i style="--c:#5ee6ff"></i>Ambient</button>
+            <button class="chip" data-signal="claude-think"><i style="--c:#ff6e32"></i>Claude working</button>
+            <button class="chip" data-signal="claude-done"><i style="--c:#00ff3c"></i>Claude done</button>
+            <button class="chip" data-signal="input"><i style="--c:#ff6e00"></i>Needs you</button>
+            <button class="chip" data-signal="codex"><i style="--c:#00e6c8"></i>Codex done</button>
+            <button class="chip" data-signal="slack"><i style="--c:#be28ff"></i>Slack · 3</button>
+            <button class="chip" data-signal="onair"><i style="--c:#ff001e"></i>On Air</button>
+            <button class="chip" data-signal="meeting"><i style="--c:#ffffff"></i>Meeting</button>
+            <button class="chip" data-signal="error"><i style="--c:#ff2a2a"></i>Error</button>
+          </div>
+          <div class="readout mono" aria-live="polite">
+            <div class="row"><span class="k">signal</span><span id="r-name">ambient · your colour</span></div>
+            <div class="row"><span class="k">pattern</span><span id="r-wave" class="wave">▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅</span></div>
+            <div class="row"><span class="k">usb</span><span id="r-hex" class="hex">0E 00 02 00 5E E6 FF FF 32 C8 00 00 00 01 …</span></div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- The light language -->
+    <section class="section" id="language" aria-labelledby="language-h">
+      <div class="section-head">
+        <h2 id="language-h">A light language, not a light show.</h2>
+        <p>Colour tells you <em>who</em>. The pattern tells you <em>what</em>. Everything else stays your colour.</p>
+      </div>
+
+      <div class="ascii-rule" aria-hidden="true"><span>┌</span><span>┐</span></div>
+      <div class="kinds">
+        <article class="kind">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="4" y="4" width="112" height="52" rx="9" class="k-mat"/><rect x="4" y="4" width="112" height="52" rx="9" class="k-edge" style="stroke:#5ee6ff"/></svg>
+          <h3>Ambient</h3>
+          <p>Your colour and effect: solid, breathing, rainbow or wave. This is the pad most of the day.</p>
+        </article>
+        <article class="kind">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="4" y="4" width="112" height="52" rx="9" class="k-mat"/><path d="M60 4 H107 Q116 4 116 13 V47 Q116 56 107 56 H60" class="k-edge" style="stroke:#be28ff"/><path d="M60 4 H13 Q4 4 4 13 V47 Q4 56 13 56 H60" class="k-edge" style="stroke:#5ee6ff"/></svg>
+          <h3>Glance</h3>
+          <p>A quiet, ongoing state on one edge. Slack has unread messages; a meeting is coming. It waits until you look.</p>
+        </article>
+        <article class="kind">
+          <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="4" y="4" width="112" height="52" rx="9" class="k-mat"/><rect x="4" y="4" width="112" height="52" rx="9" class="k-edge k-pulse" style="stroke:#00ff3c"/></svg>
+          <h3>Interrupt</h3>
+          <p>A short whole-pad event, then it fades back. Claude finished; a build failed. Never more than a few seconds.</p>
+        </article>
+      </div>
+      <div class="ascii-rule" aria-hidden="true"><span>└</span><span>┘</span></div>
+
+      <div class="legend mono" role="table" aria-label="Patterns">
+        <div class="legend-row" role="row"><span role="cell" class="lw">pulse</span><span role="cell" class="lg" data-wave="pulse"></span><span role="cell" class="ld">done</span></div>
+        <div class="legend-row" role="row"><span role="cell" class="lw">breathe</span><span role="cell" class="lg" data-wave="breathe"></span><span role="cell" class="ld">waiting on you</span></div>
+        <div class="legend-row" role="row"><span role="cell" class="lw">flash</span><span role="cell" class="lg" data-wave="flash"></span><span role="cell" class="ld">something failed</span></div>
+        <div class="legend-row" role="row"><span role="cell" class="lw">fill</span><span role="cell" class="lg" data-wave="fill"></span><span role="cell" class="ld">time is running out</span></div>
+        <div class="legend-row" role="row"><span role="cell" class="lw">think</span><span role="cell" class="lg" data-wave="think"></span><span role="cell" class="ld">an agent is working</span></div>
+      </div>
+
+      <p class="priority mono" aria-label="Priority order">
+        <span>error</span><b>›</b><span>on air</span><b>›</b><span>needs you</span><b>›</b><span>meeting</span><b>›</b><span>done</span><b>›</b><span>chat</span><b>›</b><span>focus</span><b>›</b><span>your colour</span>
+      </p>
+      <p class="note">When signals collide, the more important one wins and the rest wait. Everything fades home over 600 ms. Patterns, not just colours, carry meaning, so the language works for colour-blind eyes too.</p>
+    </section>
+
+    <!-- Signals -->
+    <section class="section" id="signals" aria-labelledby="signals-h">
+      <div class="section-head">
+        <h2 id="signals-h">Sixteen sources, each with a twist.</h2>
+        <p>Turn on what you want from the menu bar. Nothing leaves your Mac.</p>
+      </div>
+
+      <div class="ascii-rule" aria-hidden="true"><span>┌</span><span>┐</span></div>
+      <div class="sources">
+        <div class="source-group">
+          <h3>AI agents</h3>
+          <ul>
+            <li><i style="--c:#ff6e32"></i><b>Claude Code</b><span>Shimmers while it works, so a dark pad means idle. Green when done, amber when it needs you.</span></li>
+            <li><i style="--c:#00e6c8"></i><b>Codex</b><span>Teal pulse when a turn ends. With Claude busy too, each takes half the pad.</span></li>
+            <li><i style="--c:#78ffaa"></i><b>ChatGPT</b><span>A soft pulse on new replies, only while it's in the background.</span></li>
+          </ul>
+        </div>
+        <div class="source-group">
+          <h3>Messages</h3>
+          <ul>
+            <li><i style="--c:#be28ff"></i><b>Slack</b><span>The edge glows brighter the more you have unread.</span></li>
+            <li><i style="--c:#505aff"></i><b>Microsoft Teams</b><span>Stays quiet while you're already in the call.</span></li>
+            <li><i style="--c:#00ff46"></i><b>Messages, Mail, Discord, WhatsApp, Telegram</b><span>Each in its own colour.</span></li>
+            <li><i style="--c:#e6ecf2"></i><b>Any other app</b><span>Any Dock badge, in a colour taken from the app's icon.</span></li>
+          </ul>
+        </div>
+        <div class="source-group">
+          <h3>Your Mac</h3>
+          <ul>
+            <li><i style="--c:#ff001e"></i><b>On Air</b><span>Red while your camera or mic is live; one edge keeps your colour. Chat waits and replays after the call.</span></li>
+            <li><i style="--c:#ffffff"></i><b>Meetings</b><span>Fills white over the last five minutes before a call.</span></li>
+            <li><i style="--c:#ffaa50"></i><b>Focus timer</b><span>Drains across the pad. Messages hold until your break.</span></li>
+            <li><i style="--c:#c8c8ff"></i><b>Lock and unlock</b><span>Dark when you leave; a one-second roll-call of what's waiting when you're back.</span></li>
+            <li><i style="--c:#ff1e00"></i><b>Low battery</b><span>Breathes red at 10% when you're unplugged.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="term" aria-label="Connect your agents">
+        <div class="term-bar mono"><span>~ zsh</span><button class="copy" data-copy="lyskant setup claude && lyskant setup codex">Copy</button></div>
+<pre class="mono"><span class="p">$</span> lyskant setup claude
+Connected Claude Code (6 hooks set in ~/.claude/settings.json).
+<span class="p">$</span> lyskant setup codex
+Connected Codex. Your previous notify command (if any) still runs first.</pre>
+      </div>
+    </section>
+
+    <!-- The app -->
+    <section class="section app" aria-labelledby="app-h">
+      <div class="app-copy">
+        <h2 id="app-h">It lives in your menu bar, and weighs almost nothing.</h2>
+        <p>One click opens a glass panel with a live picture of your pad. Pick a colour, click one edge to colour it alone, choose an effect, or see what's signalling right now.</p>
+        <dl class="specs">
+          <div><dt>App size</dt><dd>≈600 KB</dd></div>
+          <div><dt>CPU at rest</dt><dd>0%</dd></div>
+          <div><dt>Memory</dt><dd>≈25 MB</dd></div>
+          <div><dt>Internet requests</dt><dd>None</dd></div>
+          <div><dt>Built with</dt><dd>Swift, SwiftUI, IOKit</dd></div>
+          <div><dt>Needs</dt><dd>macOS 26+, Apple silicon</dd></div>
+        </dl>
+<pre class="schematic mono wide" aria-label="Signal path: Claude hooks, Codex, Slack badges, the camera and the calendar feed Lyskant, which drives the pad over USB HID">claude ──hook──┐
+codex ──notify─┤
+slack ──badge──┼──▶ lyskant.app ──usb hid──▶ <span class="lit">▔▔▔▔ pad ▔▔▔▔</span>
+camera ──live──┤       0% cpu at rest
+calendar ──5m──┘</pre>
+<pre class="schematic mono narrow" aria-hidden="true">claude ──hook───┐
+codex ──notify──┤
+slack ──badge───┤
+camera ──live───┤
+calendar ──5m───┘
+                ▼
+          lyskant.app
+                │ usb hid
+                ▼
+         <span class="lit">▔▔▔▔ pad ▔▔▔▔</span></pre>
+      </div>
+      <figure class="shot">
+        <img src="img/panel.png" width="348" height="548" alt="The Lyskant panel: a preview of the SteelSeries QcK Prism with a glowing edge, the status 'Claude is working', a brightness slider, colour swatches, effects and a Signals button.">
+        <figcaption>Actual app, driving a SteelSeries QcK Prism Cloth.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Pads -->
+    <section class="section" id="pads" aria-labelledby="pads-h">
+      <div class="section-head">
+        <h2 id="pads-h">Nine brands. One tested, so far.</h2>
+        <p>Lyskant speaks each pad's own USB lighting protocol. We only call a model <em>Verified</em> once it's been tried on the real thing.</p>
+      </div>
+      <div class="pads">
+        <table>
+          <caption class="sr">Supported mousepads and their status</caption>
+          <thead><tr><th scope="col">Brand</th><th scope="col">Models</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SteelSeries</th><td>QcK Prism Cloth</td><td><span class="tag ok">Verified</span></td></tr>
+            <tr><th scope="row">SteelSeries</th><td>QcK Prism Cloth Medium, 3XL, 4XL, 5XL, Destiny and CS:GO editions</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">Razer</th><td>Firefly, Firefly V2, V2 Pro, Hyperflux, Goliathus Chroma, Extended, 3XL, Strider Chroma</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">Corsair</th><td>MM700 RGB, MM700 RGB 3XL, MM800 RGB Polaris</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">HyperX</th><td>Fury Ultra, Pulsefire Mat, Pulsefire Mat RGB XL</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">ASUS ROG</th><td>Balteus, Balteus Qi</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">Cooler Master</th><td>MP750 M, L, XL</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">Roccat</th><td>Sense AIMO Mid, XXL</td><td><span class="tag">Untested</span></td></tr>
+            <tr><th scope="row">AOC · Holtek</th><td>AGON AMM700 · generic A1FA mats</td><td><span class="tag">Untested</span></td></tr>
+          </tbody>
+        </table>
+        <p class="obi mono" aria-label="USB identifiers of supported pads">1038:150D 1038:150A 1038:1516 1038:1518 1038:151A 1038:151E 1038:1520 1038:1514 1038:151C 1532:0C00 1532:0C04 1532:0C08 1532:0068 1532:0C01 1532:0C02 1532:0C06 1532:0C05 1B1C:1B9B 1B1C:1BC9 1B1C:1B3B 0951:1705 03F0:0F8D 0951:1741 0B05:1891 0B05:1890 2516:0105 2516:0107 2516:0109 1E7D:343A 1E7D:343B 3938:1162 04D9:A1FA</p>
+      </div>
+      <p class="cta-line">Own one of the untested pads? <a href="https://github.com/khvedela/lyskant/issues/new?template=device-report.yml">Tell us if it works</a>. It takes two minutes and moves your model to Verified.</p>
+    </section>
+
+    <!-- Developers -->
+    <section class="section dev" id="developers" aria-labelledby="dev-h">
+      <div class="section-head">
+        <h2 id="dev-h">Anything can light the pad.</h2>
+        <p>A CLI, <span class="mono">lyskant://</span> links for Shortcuts and Raycast, and a local API for scripts and CI.</p>
+      </div>
+      <div class="dev-grid">
+        <div class="term">
+          <div class="term-bar mono"><span>CLI</span><button class="copy" data-copy="lyskant signal deploy green pulse">Copy</button></div>
+<pre class="mono"><span class="p">$</span> lyskant ff0080 00ffcc        <span class="c"># one colour per edge</span>
+<span class="p">$</span> lyskant breathing
+<span class="p">$</span> lyskant signal deploy green pulse
+<span class="p">$</span> lyskant timer 25
+<span class="p">$</span> lyskant devices</pre>
+        </div>
+        <div class="term">
+          <div class="term-bar mono"><span>Local API · 127.0.0.1:47811</span><button class="copy" data-copy="curl -H 'X-Lyskant: 1' -d 'name=ci&amp;color=red&amp;pattern=flash' localhost:47811/signal">Copy</button></div>
+<pre class="mono"><span class="p">$</span> curl -H 'X-Lyskant: 1' \
+    -d 'name=ci&amp;color=red&amp;pattern=flash' \
+    localhost:47811/signal
+{"ok":true}
+<span class="c"># the header keeps web pages out</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- License -->
+    <section class="section license" aria-labelledby="license-h">
+      <h2 id="license-h">Free. Source-available. Yours to read.</h2>
+      <div class="ascii-rule" aria-hidden="true"><span>┌</span><span>┐</span></div>
+      <div class="license-grid">
+        <p><b>Free to use</b>At home and at work. Paid extras may come later.</p>
+        <p><b>Read and change the code</b>Under the Functional Source License. You can't resell it as a competing product.</p>
+        <p><b>Becomes Apache-2.0</b>Open source automatically, two years after each release.</p>
+      </div>
+<pre class="timeline mono wide" aria-label="Each release is FSL for two years, then Apache 2.0">v0.9.0 ──[ FSL-1.1 · free to use, no competing products ]──────── +2 years ──▶ [ Apache-2.0 ]</pre>
+<pre class="timeline mono narrow" aria-hidden="true">v0.9.0
+  │ FSL-1.1 · free to use,
+  │ no competing products
+  │
+  └── +2 years ──▶ Apache-2.0</pre>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <div class="close-stage">
+        <svg class="pad pad-close" id="close-pad" viewBox="0 0 900 420" aria-hidden="true">
+            <g class="spill" filter="url(#spill)">
+              <path class="s-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="46"/>
+              <path class="s-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="46"/>
+            </g>
+            <g class="glow" filter="url(#bloom)">
+              <path class="g-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="14"/>
+              <path class="g-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="14"/>
+            </g>
+            <rect x="14" y="14" width="872" height="392" rx="38" fill="#161d27"/>
+            <rect x="14" y="14" width="872" height="392" rx="38" fill="none" stroke="#2a3443" stroke-width="1"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" fill="#0b0e13"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" fill="url(#weave)"/>
+            <rect x="32" y="32" width="836" height="356" rx="24" filter="url(#grain)" clip-path="url(#matclip)" opacity=".9"/>
+            <rect x="44" y="44" width="812" height="332" rx="16" fill="none" stroke="#33404f" stroke-dasharray="5 5" stroke-width="1.4"/>
+            <path class="edge e-left" d="M450 24 H54 Q24 24 24 54 V366 Q24 396 54 396 H450" fill="none" stroke-width="3.5"/>
+            <path class="edge e-right" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H450" fill="none" stroke-width="3.5"/>
+            <path class="e-dot" d="M450 24 H846 Q876 24 876 54 V366 Q876 396 846 396 H54 Q24 396 24 366 V54 Q24 24 54 24 Z" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 2400" opacity="0"/>
+            <text x="62" y="364" class="pad-label">LK-01 · YOUR DESK</text>
+            <text x="838" y="70" class="pad-label close-live" text-anchor="end">AMBIENT</text>
+        </svg>
+        <div class="close-copy">
+          <h2 id="close-h">Light, with meaning.</h2>
+          <a class="btn" href="https://github.com/khvedela/lyskant/releases/latest/download/Lyskant.zip">Download for Mac</a>
+        </div>
+      </div>
+      <p class="small">First launch: right-click Lyskant and choose Open. Releases aren't notarized by Apple yet.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-row">
+      <span class="brand small"><img src="img/mark.svg" alt="" width="20" height="20">Lyskant <span class="mono foot-wave" aria-hidden="true">▁▂▃▅▇▅▃▂▁</span></span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/khvedela/lyskant">GitHub</a>
+        <a href="https://github.com/khvedela/lyskant/blob/main/LICENSE.md">License</a>
+        <a href="https://github.com/khvedela/lyskant/blob/main/TRADEMARKS.md">Trademarks</a>
+        <a href="https://github.com/khvedela/lyskant/blob/main/SECURITY.md">Privacy &amp; security</a>
+      </nav>
+    </div>
+    <p class="fine">© 2026 David Khvedelidze. Lyskant is a trademark of David Khvedelidze. SteelSeries, Razer, Corsair, HyperX, ASUS, ROG, Cooler Master, Roccat, AOC, Claude, Codex, ChatGPT, Slack, Microsoft Teams and other names are trademarks of their owners. Lyskant is independent and not affiliated with or endorsed by any of them.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

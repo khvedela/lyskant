@@ -1,0 +1,40 @@
+name: Device report
+description: Tell us whether Lyskant works with your mousepad
+title: "[Device] "
+labels: ["device report"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Pad brand and model
+      placeholder: Razer Firefly V2
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Does it work?
+      options:
+        - "Yes: colours and effects work"
+        - "Partly: some zones or effects are wrong"
+        - "No: nothing changes"
+        - "Not detected: the pad isn't listed as connected"
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Output of `lyskant devices`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see?
+      description: For partial results, say which zones lit up and in which order.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: macOS 27.2, MacBook Pro M4
