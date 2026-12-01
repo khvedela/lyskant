@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/wordmark.svg">
+    <img src="docs/img/wordmark-light.svg" alt="Lyskant" height="64">
+  </picture>
+</p>
+
 # Lyskant
 
 **Your mousepad, lit with what matters.**

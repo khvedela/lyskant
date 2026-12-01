@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <title>Lyskant — Your mousepad, lit with what matters.</title>
+  <defs>
+    <linearGradient id="pad" x1="940" y1="117" x2="940" y2="513" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#121820"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </linearGradient>
+    <filter id="glowWide" x="0" y="0" width="1200" height="630" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="64"/>
+    </filter>
+    <filter id="glowNear" x="0" y="0" width="1200" height="630" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <!-- Mark, large: centreline 760..1120 x 135..495, r 110, stroke 36 -->
+  <path d="M760 291V385A110 110 0 0 0 870 495H964" stroke="#5ee6ff" stroke-width="60" stroke-opacity="0.45" filter="url(#glowWide)"/>
+  <path d="M760 291V385A110 110 0 0 0 870 495H964" stroke="#5ee6ff" stroke-width="40" stroke-opacity="0.7" filter="url(#glowNear)"/>
+  <rect x="742" y="117" width="396" height="396" rx="128" fill="url(#pad)"/>
+  <rect x="760" y="135" width="360" height="360" rx="110" stroke="#e6ecf2" stroke-opacity="0.2" stroke-width="36"/>
+  <path d="M760 291V385A110 110 0 0 0 870 495H964" stroke="#5ee6ff" stroke-width="36"/>
+  <path d="M760 291V385A110 110 0 0 0 870 495H964" stroke="#d9f9ff" stroke-opacity="0.55" stroke-width="8"/>
+  <!-- Wordmark (paths), scale 2.4 -->
+  <g transform="translate(-96 193) scale(2.4)">
+    <g stroke="#e6ecf2" stroke-width="6">
+      <path d="M83 12V49H103"/>
+      <path d="M147.5 31C146 28.5 143.5 27 140 27C135.5 27 132 29.2 132 32.4C132 36.2 136 37.2 140 38C144 38.8 148.3 39.8 148.3 43.6C148.3 46.8 144.8 49 140 49C136.2 49 133.4 47.4 132 44.8"/>
+      <path d="M159 12V52"/>
+      <circle cx="198" cy="38" r="11"/>
+      <path d="M209 24V52"/>
+      <path d="M220 24V52M220 35.5A8.5 8.5 0 0 1 237 35.5V52"/>
+      <path d="M251 16V43A6 6 0 0 0 257 49H260M244 27H260"/>
+    </g>
+    <g fill="#e6ecf2">
+      <path d="M101 24H107.4L114 42.2L120.6 24H127L113.23 62H106.83L110.8 51.03Z"/>
+      <path d="M173.1 24H181.3L161 46.04V37.13Z"/>
+      <path d="M174.8 52H181.8L171.1 33.44L166.8 38.12Z"/>
+    </g>
+  </g>
+  <text x="96" y="412" font-family="Geist, -apple-system, Helvetica, sans-serif" font-size="34" font-weight="400" fill="#e6ecf2" fill-opacity="0.72">Your mousepad, lit with what matters.</text>
+</svg>

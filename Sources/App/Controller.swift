@@ -711,16 +711,26 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     private func updateIcon() {
         guard let button = statusItem?.button else { return }
         let lit = isOn && !pads.isEmpty
-        let busy = !activeSignals.isEmpty
+        // The Lyskant mark at menu bar size: a rounded square whose unlit edge is faint and whose
+        // light edge (left side, bottom-left corner, bottom) is solid when the pad is lit.
         let img = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
-            NSColor.black.set()
-            let outline = NSBezierPath(roundedRect: NSRect(x: 1.75, y: 4.25, width: 14.5, height: 9.5), xRadius: 2.6, yRadius: 2.6)
-            outline.lineWidth = 1.5
-            outline.stroke()
-            if lit {
-                NSBezierPath(roundedRect: NSRect(x: 4.25, y: 6.6, width: busy ? 5.5 : 9.5, height: 1.8), xRadius: 0.9, yRadius: 0.9).fill()
-                if busy { NSBezierPath(ovalIn: NSRect(x: 11.5, y: 6.1, width: 2.8, height: 2.8)).fill() }
-            }
+            let unlit = NSBezierPath()
+            unlit.move(to: NSPoint(x: 11.5, y: 2.75))
+            unlit.appendArc(withCenter: NSPoint(x: 11.5, y: 6.5), radius: 3.75, startAngle: -90, endAngle: 0)
+            unlit.line(to: NSPoint(x: 15.25, y: 11.5))
+            unlit.appendArc(withCenter: NSPoint(x: 11.5, y: 11.5), radius: 3.75, startAngle: 0, endAngle: 90)
+            unlit.line(to: NSPoint(x: 6.5, y: 15.25))
+            unlit.appendArc(withCenter: NSPoint(x: 6.5, y: 11.5), radius: 3.75, startAngle: 90, endAngle: 180)
+            let edge = NSBezierPath()
+            edge.move(to: NSPoint(x: 2.75, y: 9.75))
+            edge.line(to: NSPoint(x: 2.75, y: 6.5))
+            edge.appendArc(withCenter: NSPoint(x: 6.5, y: 6.5), radius: 3.75, startAngle: 180, endAngle: 270)
+            edge.line(to: NSPoint(x: 9.75, y: 2.75))
+            for path in [unlit, edge] { path.lineWidth = 1.5; path.lineCapStyle = .butt }
+            NSColor.black.withAlphaComponent(0.4).setStroke()
+            unlit.stroke()
+            NSColor.black.withAlphaComponent(lit ? 1 : 0.4).setStroke()
+            edge.stroke()
             return true
         }
         img.isTemplate = true

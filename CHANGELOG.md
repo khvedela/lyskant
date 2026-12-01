@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2
+
+- New identity: the Lyskant mark (a dark rounded square whose light lives at its edge), app icon, wordmark and menu bar glyph.
+- The menu bar glyph's light edge is solid while your pad is lit and faint when it's off or unplugged.
+- Website: adaptive favicon for light and dark tabs, social preview image, Apple touch icon.
+
 ## 0.9.1
 
 - Download as a disk image: open Lyskant.dmg and drag Lyskant to Applications.

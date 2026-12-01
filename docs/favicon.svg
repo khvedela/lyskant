@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lyskant">
-  <rect x="6" y="16" width="52" height="34" rx="9" fill="#0d1117" stroke="#e6ecf2" stroke-width="4"/>
-  <rect x="15" y="38" width="34" height="5" rx="2.5" fill="#5ee6ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Lyskant</title>
+  <style>
+    .unlit { stroke: #e6ecf2 } .lit { stroke: #5ee6ff }
+    @media (prefers-color-scheme: light) { .unlit { stroke: #0d1117 } .lit { stroke: #00a3c4 } }
+  </style>
+  <path class="unlit" d="M41 55A14 14 0 0 0 55 41V23A14 14 0 0 0 41 9H23A14 14 0 0 0 9 23" stroke-width="6"/>
+  <path class="lit" d="M9 29V41A14 14 0 0 0 23 55H35" stroke-width="6"/>
 </svg>

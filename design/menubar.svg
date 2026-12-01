@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18" fill="none">
+  <title>Lyskant</title>
+  <!-- Template glyph: unlit edge at 40% alpha, lit edge solid. Centreline 2.75..15.25, r 3.75, stroke 1.5. -->
+  <path d="M11.5 15.25A3.75 3.75 0 0 0 15.25 11.5V6.5A3.75 3.75 0 0 0 11.5 2.75H6.5A3.75 3.75 0 0 0 2.75 6.5" stroke="#000" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M2.75 8.25V11.5A3.75 3.75 0 0 0 6.5 15.25H9.75" stroke="#000" stroke-width="1.5"/>
+</svg>

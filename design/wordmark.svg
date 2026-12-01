@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" width="264" height="64" fill="none">
+  <title>Lyskant</title>
+  <!-- Mark -->
+  <path d="M41 55A14 14 0 0 0 55 41V23A14 14 0 0 0 41 9H23A14 14 0 0 0 9 23" stroke="#e6ecf2" stroke-width="6"/>
+  <path d="M9 29V41A14 14 0 0 0 23 55H35" stroke="#5ee6ff" stroke-width="6"/>
+  <!-- Wordmark: monoline geometric letterforms, weight 6 = mark stroke. Cap 12, x-height 24, baseline 52. -->
+  <g stroke="#e6ecf2" stroke-width="6">
+    <path d="M83 12V49H103"/>
+    <path d="M147.5 31C146 28.5 143.5 27 140 27C135.5 27 132 29.2 132 32.4C132 36.2 136 37.2 140 38C144 38.8 148.3 39.8 148.3 43.6C148.3 46.8 144.8 49 140 49C136.2 49 133.4 47.4 132 44.8"/>
+    <path d="M159 12V52"/>
+    <circle cx="198" cy="38" r="11"/>
+    <path d="M209 24V52"/>
+    <path d="M220 24V52M220 35.5A8.5 8.5 0 0 1 237 35.5V52"/>
+    <path d="M251 16V43A6 6 0 0 0 257 49H260M244 27H260"/>
+  </g>
+  <g fill="#e6ecf2">
+    <path d="M101 24H107.4L114 42.2L120.6 24H127L113.23 62H106.83L110.8 51.03Z"/>
+    <path d="M173.1 24H181.3L161 46.04V37.13Z"/>
+    <path d="M174.8 52H181.8L171.1 33.44L166.8 38.12Z"/>
+  </g>
+</svg>

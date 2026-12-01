@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Lyskant</title>
+  <!-- Light-background variant: unlit edge in slate, light edge in a deeper cyan for contrast on white. -->
+  <path d="M41 55A14 14 0 0 0 55 41V23A14 14 0 0 0 41 9H23A14 14 0 0 0 9 23" stroke="#0d1117" stroke-width="6"/>
+  <path d="M9 29V41A14 14 0 0 0 23 55H35" stroke="#00a3c4" stroke-width="6"/>
+</svg>

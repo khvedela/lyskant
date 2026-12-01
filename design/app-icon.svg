@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <title>Lyskant</title>
+  <defs>
+    <linearGradient id="body" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c2531"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6ecf2" stop-opacity="0.28"/>
+      <stop offset="0.35" stop-color="#e6ecf2" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#e6ecf2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="512" y1="270" x2="512" y2="754" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#121820"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="100" y="100" width="824" height="824" rx="185"/>
+    </clipPath>
+    <filter id="glowWide" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="72"/>
+    </filter>
+    <filter id="glowNear" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <!-- Icon body: 824 x 824 at 100,100, r 185 -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#body)"/>
+  <g clip-path="url(#clip)">
+    <!-- Light spilling from the lit edge onto the ground -->
+    <path d="M292 483V598A134 134 0 0 0 426 732H541" stroke="#5ee6ff" stroke-width="72" stroke-opacity="0.5" filter="url(#glowWide)"/>
+    <path d="M292 483V598A134 134 0 0 0 426 732H541" stroke="#5ee6ff" stroke-width="48" stroke-opacity="0.75" filter="url(#glowNear)"/>
+  </g>
+  <!-- The dark object: outer 270..754 r 156; edge centreline 292..732 r 134, stroke 44 -->
+  <rect x="270" y="270" width="484" height="484" rx="156" fill="url(#pad)"/>
+  <!-- Unlit edge -->
+  <rect x="292" y="292" width="440" height="440" rx="134" stroke="#e6ecf2" stroke-opacity="0.2" stroke-width="44"/>
+  <!-- The light edge -->
+  <path d="M292 483V598A134 134 0 0 0 426 732H541" stroke="#5ee6ff" stroke-width="44"/>
+  <path d="M292 483V598A134 134 0 0 0 426 732H541" stroke="#d9f9ff" stroke-opacity="0.55" stroke-width="10"/>
+  <!-- Single top highlight on the body -->
+  <rect x="102" y="102" width="820" height="820" rx="183" stroke="url(#rim)" stroke-width="4"/>
+</svg>

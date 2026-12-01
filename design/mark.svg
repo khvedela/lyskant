@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Lyskant</title>
+  <!-- The object: unlit edge (frost). Rounded square, centreline 9..55, r 14, stroke 6. -->
+  <path d="M41 55A14 14 0 0 0 55 41V23A14 14 0 0 0 41 9H23A14 14 0 0 0 9 23" stroke="#e6ecf2" stroke-width="6"/>
+  <!-- The light edge (cyan). -->
+  <path d="M9 29V41A14 14 0 0 0 23 55H35" stroke="#5ee6ff" stroke-width="6"/>
+</svg>
