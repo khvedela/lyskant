@@ -28,6 +28,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/Lyskant.zip
+            dist/Lyskant.dmg
             dist/lyskant
           generate_release_notes: true

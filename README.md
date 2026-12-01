@@ -18,8 +18,8 @@ and turns the light around your desk into quiet signals: Claude finished, Codex 
 
 ## Install
 
-1. Download **Lyskant.zip** from the [latest release](https://github.com/khvedela/lyskant/releases/latest) and move **Lyskant.app** to Applications.
-2. Open it. Until releases are notarized by Apple, macOS will warn you the first time: right-click the app, choose **Open**, then **Open** again.
+1. Download **[Lyskant.dmg](https://github.com/khvedela/lyskant/releases/latest/download/Lyskant.dmg)**, open it and drag **Lyskant** onto **Applications**.
+2. Open Lyskant. Releases aren't notarized by Apple yet, so the first time macOS says it can't verify the app: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
 3. Optional: download `lyskant` from the same release and move it onto your path, for example `~/.local/bin/`.
 
 Requires macOS 26 or later on Apple silicon.
@@ -106,7 +106,7 @@ The same commands work as links: `open "lyskant://signal?name=ci&color=red&patte
 
 ```bash
 ./build.sh            # build and install
-./build.sh --package  # build dist/Lyskant.zip
+./build.sh --package  # build dist/Lyskant.dmg
 ```
 
 ## Privacy

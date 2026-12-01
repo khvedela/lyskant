@@ -31,7 +31,7 @@ The pad on your desk becomes an ambient status light with a grammar of its own (
 
 - A Mac on a desk with an RGB mousepad plugged in by USB. The pad sits in peripheral vision all day.
 - Agents run in a terminal or the Claude/Codex apps; chat apps (Slack, Teams, Messages…) sit in the Dock with unread badges; calls happen on camera.
-- Setup: download a zip from GitHub Releases, open the app (unsigned until notarization: right-click → Open), optionally run `lyskant setup claude` / `lyskant setup codex`.
+- Setup: download the DMG from GitHub Releases and drag the app to Applications (unsigned until notarization: System Settings → Privacy & Security → Open Anyway), optionally run `lyskant setup claude` / `lyskant setup codex`.
 
 ## Capabilities and Constraints
 

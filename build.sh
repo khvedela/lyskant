@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Builds Lyskant.app (menu bar app) and the `lyskant` CLI.
 #   ./build.sh            build, install to ~/Applications and ~/.local/bin, and launch
-#   ./build.sh --package  build dist/Lyskant.app, dist/Lyskant.zip and dist/lyskant without installing
+#   ./build.sh --package  build dist/Lyskant.app, dist/Lyskant.dmg and dist/lyskant without installing
 set -euo pipefail
 cd "${0:A:h}"
 
@@ -51,8 +51,8 @@ if [[ $MODE == --package ]]; then
   rm -rf dist && mkdir dist
   cp -R "$BUNDLE" dist/Lyskant.app
   cp build/lyskant-cli dist/lyskant
-  ditto -c -k --keepParent dist/Lyskant.app dist/Lyskant.zip
-  echo "Packaged dist/Lyskant.zip ($(du -sh dist/Lyskant.app | cut -f1)) and dist/lyskant, version $VERSION ($BUILD)"
+  ./scripts/make-dmg.sh
+  echo "Packaged dist/Lyskant.dmg and dist/lyskant, version $VERSION ($BUILD)"
   exit 0
 fi
 

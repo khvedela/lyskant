@@ -22,7 +22,7 @@ Requires macOS 26 or later and the Xcode 26 command line tools.
 
 ```bash
 ./build.sh            # build and install to ~/Applications and ~/.local/bin
-./build.sh --package  # build dist/Lyskant.zip without installing
+./build.sh --package  # build dist/Lyskant.dmg without installing
 ```
 
 ## Pull requests

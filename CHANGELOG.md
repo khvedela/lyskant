@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+
+- Download as a disk image: open Lyskant.dmg and drag Lyskant to Applications.
+- Clearer first-launch steps for unsigned releases on current macOS.
+
 ## 0.9.0, first public preview
 
 - Native menu bar app with a Liquid Glass panel: live preview of your pad, presets, custom colour, Solid, Breathe, Rainbow and Wave.
