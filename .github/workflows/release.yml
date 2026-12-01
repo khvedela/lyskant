@@ -10,7 +10,7 @@ jobs:
     env:
       HAS_SIGNING: ${{ secrets.DEVELOPER_ID != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: ./build.sh --package
       # Optional: sign and notarize when an Apple Developer ID is configured as repository secrets.
